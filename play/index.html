@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://xmasillion.com/play/"><meta name="theme-color" content="#142822">
+  <title>Play Christmas Trivia | Xmasillion</title>
+  <meta name="description" content="Play the daily Xmasillion Christmas trivia challenge or practice with timed questions and Crowd or Rare scoring.">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/brand.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+  <script defer data-domain="xmasillion.com" data-api="https://data.1back.link/api/send" src="https://data.1back.link/js/app.js"></script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/play/assets/play.css">
+</head><body class="play-page">
+  <header class="play-top">
+    <div class="play-shell">
+      <a href="/" class="brand"><img class="brand-mark" src="/assets/brand.svg" width="34" height="34" alt="">Xmasillion</a>
+      <a class="button plain" href="/#sample-questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15m0-15c-3-2-6-2-9-1v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 1Z"/></svg> Trivia guide</a>
+    </div>
+  </header>
+  <main class="play-shell game" id="game" data-screen="home">
+    <h1 class="play-title">Xmasillion</h1>
+    <div class="game-window">
+      <aside class="partner-banner" aria-label="Christmas game announcement" hidden>
+        <a href="https://xmasillion.com/" target="_blank" rel="noopener noreferrer" aria-label="Play on the official Xmasillion website (opens in a new tab)">
+          <img src="/assets/favicon-32.png" alt="" width="20" height="20"> Christmas trivia <strong>Play on Xmasillion.com ↗</strong>
+        </a>
+      </aside>
+      <div class="game-strip">
+        <span class="label" id="route-status">0 of 10 stops</span>
+        <div id="stop-dots" aria-hidden="true"></div>
+        <span class="label play-score"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg> <span class="sr-only">Score </span><strong id="score">0</strong></span>
+      </div>
+      <div class="play-stage">
+        <div class="village" id="village" aria-hidden="true">
+          <canvas width="320" height="180"></canvas>
+          <div class="scene-effects"></div>
+        </div>
+        <div class="play-stage-content">
+          <div class="start-layer" id="start-layer">
+            <div class="boarding-card">
+              <h2>All aboard!</h2>
+              <a class="button plain icon-button boarding-settings" href="#game-options" aria-label="Game options" title="Game options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></svg></a>
+              <p id="boarding-rules">10 clues · 30 seconds each</p>
+              <div class="action-group">
+                <button type="button" class="button gold" data-action="daily" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg> Play daily</button>
+                <button type="button" class="button secondary" data-action="practice" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c4 0 7 10 11 10h4m-4-4 4 4-4 4M3 17h3c4 0 7-10 11-10h4m-4-4 4 4-4 4"/></svg> Practice</button>
+              </div>
+              <section class="play-options" id="game-options" aria-label="Game options" tabindex="-1">
+                <div class="play-settings">
+                  <fieldset><legend>Scoring</legend><div class="action-group">
+                    <button type="button" class="button secondary" data-action="scoring" data-scoring="crowd" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m2-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 2 4v2"/></svg> Crowd</button>
+                    <button type="button" class="button secondary" data-action="scoring" data-scoring="rare" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg> Rare</button>
+                  </div></fieldset>
+                  <label class="play-length" for="practice-length">Practice length
+                    <select id="practice-length"><option value="10">10 clues</option><option value="20">20 clues</option><option value="endless">Endless</option></select>
+                  </label>
+                </div>
+                <p id="scoring-help">Crowd rewards the most common answers.</p>
+                <p>Unrecognized answers and question numbers are saved on this server for review. Leave out personal information.</p>
+                <p id="boarding-status" role="status"></p>
+              </section>
+            </div>
+          </div>
+          <noscript><p class="game-panel">Enable JavaScript to play Xmasillion.</p></noscript>
+          <section class="game-panel" id="game-panel" aria-label="Game controls" hidden></section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/play/assets/app.js"></script>
+</body></html>

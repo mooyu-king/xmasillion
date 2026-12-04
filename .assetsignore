@@ -4,6 +4,7 @@
 .gitignore
 .assetsignore
 wrangler.jsonc
+site-worker.js
 README*
 AGENTS.md
 HANDOFF.md

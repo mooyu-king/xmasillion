@@ -1,21 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4ed"><title>Christmas Trivia &amp; Quiz Questions | Xmasillion</title><meta name="description" content="Explore Christmas trivia about traditions, carols, Santa, and festive celebrations. Try sample questions and read the stories behind each answer.">
-<meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:title" content="Christmas Trivia &amp; Quiz Questions | Xmasillion"><meta property="og:description" content="Explore Christmas trivia about traditions, carols, Santa, and festive celebrations. Try sample questions and read the stories behind each answer."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/brand.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://xmasillion.com/"><meta property="og:type" content="website"><meta property="og:title" content="Christmas Trivia &amp; Quiz Questions | Xmasillion"><meta property="og:description" content="Explore Christmas trivia about traditions, carols, Santa, and festive celebrations. Try sample questions and read the stories behind each answer."><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://xmasillion.com/"><meta property="og:image" content="https://xmasillion.com/scenes/station.png"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/brand.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/style.css"><script defer data-domain="xmasillion.com" data-api="https://data.1back.link/api/send" src="https://data.1back.link/js/app.js"></script>
 </head><body><header class="top"><div class="shell"><a href="/" class="brand"><img class="brand-mark" src="/assets/brand.svg" width="34" height="34" alt="">Xmasillion</a><nav class="nav" aria-label="Main navigation"><a class="button plain nav-help" href="/#sample-questions" title="Sample questions" aria-label="Sample questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15m0-15c-3-2-6-2-9-1v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 1Z"/></svg><span>Sample questions</span></a><button class="button plain" type="button" id="install-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg>Install App</button></nav></div></header>
 
 <main class="shell">
-  <section class="game quiz-preview" id="game" aria-labelledby="game-title" aria-describedby="game-status">
+  <section class="game quiz-preview quiz-playable" id="game" aria-labelledby="game-title" aria-describedby="game-status">
     <div class="intro">
       <h1 id="game-title">Christmas Trivia with Xmasillion</h1>
       <p>Traditions, carols, Santa stories, and festive celebrations</p>
     </div>
-    <div class="preview-panel">
-      <div class="preview-bar"><p id="game-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg> Interactive quiz in development</p><a class="button secondary" href="#sample-questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15m0-15c-3-2-6-2-9-1v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 1Z"/></svg> Try sample questions</a></div>
-      <div class="quiz-viewport" id="game-mount"></div>
-
+    <div class="preview-panel" id="preview-player">
+      <div class="preview-bar"><p id="game-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg> Daily and practice</p><div class="game-toolbar" aria-label="Game tools">
+  <button type="button" class="button secondary icon-button" id="share-game" aria-label="Share game" title="Share game" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button>
+  <button type="button" class="button secondary icon-button" id="game-fullscreen" aria-label="Full screen" title="Full screen" aria-pressed="false">
+    <span data-expand><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span><span data-shrink hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></span>
+  </button>
+</div></div>
+      <div class="quiz-viewport" id="game-mount"><iframe src="/play/?embed=1" title="Xmasillion Christmas trivia game" allow="clipboard-write; fullscreen" allowfullscreen></iframe></div>
+<dialog id="game-share-dialog" aria-labelledby="game-share-title">
+  <div class="share-heading"><h2 id="game-share-title">Share Xmasillion</h2>
+    <form method="dialog"><button class="button secondary icon-button" aria-label="Close share" title="Close share" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <p>Copy the game link to include it in your post.</p>
+  <div class="share-platforms">
+    <a class="button secondary" href="https://x.com/" target="_blank" rel="noopener noreferrer" id="share-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg> X</a><a class="button secondary" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Instagram</a><a class="button secondary" href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l10-2v12M9 17a3 3 0 1 1-3-3h3m10 1a3 3 0 1 1-3-3h3"/></svg> TikTok</a><a class="button secondary" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg> YouTube</a><a class="button secondary" href="https://www.reddit.com/submit" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4l1-4a8 8 0 1 1 3 3l-4 1m4-6h.01m4 0h.01m4 0h.01"/></svg> Reddit</a>
+  </div>
+  <div class="share-link">
+    <input id="game-share-url" aria-label="Game link" type="url" readonly>
+    <button class="button primary" id="copy-game-link" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-6-5l-2 2m2 4a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 6 5l2-2"/></svg> Copy link</button>
+  </div>
+  <p id="game-share-status" role="status"></p>
+</dialog>
     </div>
-
+<script type="module" src="/play/assets/player-tools.js"></script>
   </section>
   <nav class="jump-nav" aria-label="Christmas trivia guide">
     <a class="button plain" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg> Topics</a>
@@ -26,7 +44,7 @@
 <article class="article trivia-guide" aria-labelledby="guide-title">
   <section class="guide-intro">
     <h2 id="guide-title">What kind of Christmas trivia is on Xmasillion?</h2>
-    <p>Xmasillion is a Christmas trivia site about the traditions, songs, stories, and table customs people encounter during the holiday. Start with the sample questions, make a guess, then open each answer to see what happened and where the fact comes from. This Christmas trivia preview is ready to read and share around a table. The interactive quiz area is reserved for a later release.</p>
+    <p>Xmasillion is a Christmas trivia site about the traditions, songs, stories, and table customs people encounter during the holiday. Start with the sample questions, make a guess, then open each answer to see what happened and where the fact comes from. Play the daily Christmas trivia challenge above or use practice for another round.</p>
     <p>Good Christmas trivia works even when nobody knows the answer. A familiar object gives everyone a way in, while a short explanation makes the reveal worth reading. Someone may recognize the tune in a music question and another person may remember who wrote the story. A mixed Christmas trivia round leaves room for both kinds of knowledge.</p>
   </section>
 
@@ -101,7 +119,7 @@
   <section id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">Christmas trivia FAQ</h2>
     <div class="disclosure-list">
-      <details><summary><span>Can I play the interactive Christmas trivia game?</span></summary><p>The interactive game is still in development. You can open sample answers, read the topic guide, or use this Christmas trivia page for a round led by a host.</p></details>
+      <details><summary><span>Can I play the interactive Christmas trivia game?</span></summary><p>Yes. Start the daily challenge or a practice round in <a href="#game">the game above</a>. You have 30 seconds per question.</p></details>
       <details><summary><span>Do I need an account to read the Christmas trivia questions?</span></summary><p>No. The topic guide and sample answers open directly in the browser.</p></details>
       <details><summary><span>Can I read the questions without seeing the answers first?</span></summary><p>Yes. Answers begin collapsed. Read the Christmas trivia clues aloud or make a guess in your head, then open each answer when you are ready.</p></details>
       <details><summary><span>Where do the Christmas trivia facts come from?</span></summary><p>Each sample links to the museum, archive, or public institution that documents the detail. Use those links when you want a fuller account for your group.</p></details>
@@ -114,7 +132,7 @@
 </main><footer><div class="shell"><div class="footer-main"><div><a href="/" class="brand"><img class="brand-mark" src="/assets/brand.svg" width="34" height="34" alt="">Xmasillion</a>
   <p>Christmas trivia about the stories and traditions behind the holiday.</p></div>
   <div class="footer-links">
-    <nav aria-label="Explore"><h2>Explore</h2><a href="/#game">Quiz preview</a><a href="/#topics">Trivia topics</a></nav>
+    <nav aria-label="Explore"><h2>Explore</h2><a href="/#game">Play Xmasillion</a><a href="/#topics">Trivia topics</a></nav>
     <nav aria-label="Resources"><h2>Resources</h2><a href="/#sample-questions">Sample questions</a><a href="/#party-guide">Hosting guide</a><a href="/#faq">FAQ</a></nav>
     <nav aria-label="Contact and information"><h2>Contact &amp; Info</h2><a href="/about/">About Us</a><a href="/privacy/">Privacy Policy</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a></nav>
   </div></div><p class="copyright">© Xmasillion</p></div></footer><dialog id="install-dialog" aria-labelledby="install-title">
