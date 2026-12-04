@@ -1,0 +1,16 @@
+.git
+.github
+.wrangler
+.gitignore
+.assetsignore
+wrangler.jsonc
+README*
+AGENTS.md
+HANDOFF.md
+PRD.md
+PROJECT_NOTES.md
+.game-data
+.env*
+.dev.vars*
+node_modules
+*.log
