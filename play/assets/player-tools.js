@@ -5,14 +5,15 @@ const dialog = player.querySelector("#game-share-dialog");
 const link = dialog.querySelector("#game-share-url");
 const status = dialog.querySelector("#game-share-status");
 const canonical = document.querySelector('link[rel="canonical"]')?.href;
-const shareUrl = new URL(canonical ?? "/", location.href);
+const shareUrl = new URL(canonical ?? location.pathname, location.href);
+const gameTitle = player.dataset.gameTitle ?? "Xmasillion Christmas trivia";
 shareUrl.hash = "game";
 const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(shareUrl.hostname);
 link.value = shareUrl.href;
 
 if (!isLocal) {
   const x = new URL("https://x.com/intent/tweet");
-  x.searchParams.set("text", "Play Xmasillion Christmas trivia");
+  x.searchParams.set("text", "Play " + gameTitle);
   x.searchParams.set("url", shareUrl.href);
   dialog.querySelector("#share-x").href = x.href;
 }

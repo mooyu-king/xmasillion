@@ -1,6 +1,7 @@
 const paths = {
   train: '<rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M12 3v7m-4 4h.01m8 0h.01M7 17l-2 4m12-4 2 4"/>',
   play: '<path d="m9 5 11 7-11 7V5Z"/>',
+  pause: '<path d="M9 5v14m6-14v14"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   back: '<path d="M20 12H5m6 6-6-6 6-6"/>',
   practice: '<path d="M3 7h3c4 0 7 10 11 10h4m-4-4 4 4-4 4M3 17h3c4 0 7-10 11-10h4m-4-4 4 4-4 4"/>',

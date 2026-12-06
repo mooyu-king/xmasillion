@@ -38,6 +38,55 @@
   .top { border-bottom: 1px solid var(--line); background: #fdfbf7; }
   .top .shell { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 63px; }
   .nav { display: flex; align-items: center; gap: 6px; }
+  .games-menu { position: relative; z-index: 5; }
+  .games-menu summary { list-style: none; cursor: pointer; white-space: nowrap; }
+  .games-menu summary::-webkit-details-marker { display: none; }
+  .games-menu ul { position: absolute; inset-inline-end: 0; top: 100%; min-width: 150px; margin: 4px 0 0; padding: 5px; list-style: none; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px #182f2b22; }
+  .games-menu li a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding-inline: 9px; border-radius: 8px; text-decoration: none; }
+  .games-menu li a:hover { background: #edf3ec; }
+  .games-menu li svg { width: 15px; height: 15px; }
+  .play-discovery { margin-block: 30px; }
+  .play-discovery h2 { margin-bottom: 10px; }
+  .play-discovery-shell .play-discovery { color: var(--snow-white); }
+  .play-embed .play-discovery-shell { display: none; }
+  .game-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .game-cards article { display: grid; grid-template-rows: auto 1fr; min-width: 0; overflow: hidden; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; }
+  .game-cards img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .game-card-copy { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; padding: 12px; }
+  .game-card-copy p, .fort-fallback p { color: var(--muted); text-align: justify; text-align-last: start; hyphens: auto; }
+  .game-card-copy .button { justify-self: start; }
+  .game-updates { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px; margin-block-start: 8px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #eef3ea; }
+  .updates-window { min-width: 0; overflow: hidden; scrollbar-width: none; }
+  .updates-window::-webkit-scrollbar { display: none; }
+  .updates-track { display: flex; width: max-content; animation: game-updates-loop 100s linear infinite; }
+  .updates-group { display: flex; flex-shrink: 0; flex-wrap: nowrap; }
+  .updates-group a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding-inline: 12px; text-decoration: none; white-space: nowrap; font-size: .9rem; }
+  .updates-group a:hover { text-decoration: underline; }
+  .updates-group svg { width: 15px; height: 15px; }
+  .game-updates[data-paused] .updates-track, .updates-window:has(:focus-visible) .updates-track { animation-play-state: paused; }
+  .game-updates .icon-button { margin-inline-end: 2px; }
+  @keyframes game-updates-loop {
+    0%, 4% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  .fortillion-page .quiz-preview { width: min(100%, max(540px, calc((100svh - 176px) * 16 / 9))); margin-inline: auto; }
+  .fortillion-page .intro { padding-block: 13px 9px; }
+  .fort-cover { position: absolute; inset: 0; display: grid; place-items: center; isolation: isolate; }
+  .fort-cover img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .fort-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #1626302c; }
+  .fort-cover .button { box-shadow: 0 6px 24px #10241f66; }
+  .fort-fallback { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-top: 8px; }
+  .fort-fallback p { font-size: .83rem; }
+  .fort-guide, .fort-faq { max-width: 770px; }
+  .fort-guide section, .fort-faq { scroll-margin-top: 16px; }
+  .fort-guide section { display: grid; gap: 7px; }
+  .fort-guide p, .fort-guide li, .fort-guide figcaption, .fort-faq p { text-align: justify; text-align-last: start; }
+  .fort-guide .button[href="#game"] { justify-self: start; }
+  .fort-guide figure { height: auto; margin-block: 5px; }
+  .fort-guide figure img { image-rendering: auto; }
+  .fort-mode { padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--white); }
+  .fort-mode .button[aria-pressed="true"] { color: #fff; background: var(--green); }
+  .fort-mode .action-group { width: min(100%, 300px); }
   .brand { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; text-decoration: none; font-weight: 750; letter-spacing: -0.025em; }
   .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--green-dark); color: var(--gold); }
   img.brand-mark { flex: none; border-radius: 0; background: transparent; image-rendering: pixelated; }
@@ -194,6 +243,11 @@
   .topic-copy p { margin-top: 5px; }
 }
 @media (max-width: 540px) {
+  .games-menu summary > span { display: none; }
+  .games-menu summary { min-width: 44px; }
+  .game-cards { grid-template-columns: 1fr; }
+  .fortillion-page .quiz-preview { width: 100%; }
+  .fort-fallback .button { min-height: 44px; }
   .shell { width: calc(100% - 24px); }
   .quiz-preview .intro { padding-top: 16px; }
   .preview-panel { border-radius: 15px; }
@@ -217,6 +271,9 @@
 @media (max-width: 345px) {
   .nav .button { padding-inline: 7px; }
   .brand-mark { width: 29px; height: 29px; }
+}
+@media (max-width: 380px) {
+  .top .nav-help { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }
