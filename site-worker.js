@@ -4,7 +4,8 @@ const partnerAncestors = [
   "https://farflungnoillirk.com",
   "https://kegillion.games",
   "https://kabloom.cc",
-  "https://gdkrillion.online"
+  "https://gdkrillion.online",
+  "https://fortillion.app"
 ].join(" ");
 
 export default {
