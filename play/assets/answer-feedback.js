@@ -1,4 +1,4 @@
-const contact = "mooyuking@gmail.com";
+const contact = "marlonqiu2027@gmail.com";
 const dayMs = 86_400_000;
 const firstSurveyDay = Date.UTC(2026, 11, 4);
 const surveyQuestions = [
