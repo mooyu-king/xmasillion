@@ -283,6 +283,10 @@
 .play-page .round-actions { justify-self: end; }
 .play-page .round-actions { width: min(100%, 360px); }
 .play-page .result-top { animation: clue-arrive 280ms cubic-bezier(.2,.7,.24,1) both; }
+@media (max-width: 480px) {
+  .play-page .result-top h2 { margin-block: 4px; }
+  .play-page .result-top p { margin-block: 3px; }
+}
 
 @keyframes boarding-card-in {
   from { opacity: 0; transform: translateY(9px); }

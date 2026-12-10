@@ -6,6 +6,7 @@ import {
 } from "./game.js";
 import { drawScene } from "./scene.js";
 import { answerFeedbackDraft, surveyQuestion } from "./answer-feedback.js";
+import { mountRoundFeedback } from "./question-feedback.mjs?layout=2";
 import { feedbackKey, isScoring, weightFor } from "./round-rules.js";
 
 const panel = document.querySelector("#game-panel");
@@ -339,8 +340,8 @@ function showResults() {
   const survey = run.trialSubmitted ? null : trialQuestion(run);
   const current = usesCurrentRules(run);
   panel.innerHTML = '<div class="result-top"><div><p class="eyebrow">' + scoreMode(run.scoring) + ' · ' + (run.mode === "daily" ? "Daily journey" : "Practice journey") +
-    '</p><h2>Journey complete</h2><p><strong class="big-score">' + score + '</strong>' + scoreLabel(run) + '</p></div>' +
-    '<div class="action-group">' + button("share", "share", "Copy result", "primary") + button("home", "back", "Back to start") + '</div></div>' +
+    '</p><h2>Journey complete</h2><p><strong class="big-score">' + score + '</strong>' + scoreLabel(run) + '</p></div></div>' +
+    '<div class="action-group round-result-actions">' + button("share", "share", "Copy result", "primary") + button("home", "back", "Back to start") + '<div id="round-feedback"></div></div>' +
     '<p id="copy-status" role="status"></p><textarea id="share-text" aria-label="Result to copy" readonly hidden></textarea>' +
     (run.trialSubmitted ? '<p class="trial-question">Your optional response was recorded.</p>' : '') +
     (survey ? '<section class="trial-question" aria-labelledby="trial-title"><h3 id="trial-title">Try a new clue</h3>' +
@@ -357,6 +358,22 @@ function showResults() {
       return '<li><div><span class="review-number">' + (index + 1) + '</span> ' + question.title +
         '<small>' + escapeText(mark) + '</small></div><strong>' + round.points + ' pts</strong></li>';
     }).join("") + '</ol>';
+  mountRoundFeedback(panel.querySelector("#round-feedback"), {
+    game: "Christmas Krillion",
+    site: "https://xmasillion.com/play/",
+    day: run.day,
+    mode: run.mode + " / " + scoreMode(run.scoring),
+    version: "Rules " + run.version,
+    rounds: run.rounds.map((round, index) => {
+      const question = questionById(run.ids[index]);
+      return {
+        id: question.id,
+        prompt: question.title,
+        answer: round.readAs || round.missed || round.answer,
+        points: round.points
+      };
+    })
+  }, 'button secondary');
   syncProgress();
   focus('[data-action="share"]');
 }
