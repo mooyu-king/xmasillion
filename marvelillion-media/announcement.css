@@ -1,0 +1,12 @@
+.marvel-update {
+  background: linear-gradient(110deg, #9b2442, #691a35 70%, #225440);
+  color: #fff9e7 !important;
+  border: 1px solid #ffc979;
+  border-radius: .65rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #532036;
+}
+.marvel-update:focus-visible { outline: 2px solid #ffd880; outline-offset: -3px; }
+.marvel-update-mark { display: inline-block; color: #ffdb81; margin-inline-end: .4em; animation: marvel-update-mark 2s ease-in-out 3; }
+@keyframes marvel-update-mark { 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .marvel-update-mark { animation: none; } }
