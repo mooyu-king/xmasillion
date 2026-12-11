@@ -24,11 +24,11 @@
 }
 
 .mvl[data-theme="archive"] {
-  --mvl-ink: #f4f5df;
-  --mvl-muted: #bdcfbe;
-  --mvl-panel: #1b302e;
-  --mvl-line: #94b6a44a;
-  --mvl-link: #a2e5d1;
+  --mvl-ink: #192e27;
+  --mvl-muted: #4a5c52;
+  --mvl-panel: #fbfaf3;
+  --mvl-line: #536d5957;
+  --mvl-link: #205947;
   --mvl-accent: #f2c98d;
   --mvl-on-accent: #2b2319;
 }
