@@ -626,5 +626,15 @@ if ("IntersectionObserver" in window) {
 }
 
 showHome();
+// Signal only after the controls are bound. The partner response restricts frame ancestors.
+if (document.body.classList.contains("play-partner")) {
+  if (parent === window) {
+    document.body.classList.remove("play-partner");
+    document.querySelector(".partner-banner").hidden = true;
+  } else if (document.referrer) {
+    const source = new URL(document.referrer);
+    if (source.origin !== "null") parent.postMessage("xmasillion:ready", source.origin);
+  }
+}
 setInterval(tick, 100);
 requestAnimationFrame(animate);

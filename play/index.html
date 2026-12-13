@@ -8,7 +8,7 @@
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/brand.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
   <script defer data-domain="xmasillion.com" data-api="https://data.1back.link/api/send" src="https://data.1back.link/js/app.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
-  <link rel="stylesheet" href="/play/assets/play.css?layout=2">
+  <link rel="stylesheet" href="/play/assets/play.css?layout=3">
 </head><body class="play-page">
   <header class="play-top">
     <div class="play-shell">
@@ -21,11 +21,27 @@
   <main class="play-shell game" id="game" data-screen="home">
     <h1 class="play-title">Christmas Krillion: Xmasillion</h1>
     <div class="game-window">
-      <aside class="partner-banner" aria-label="Christmas game announcement" hidden>
-        <a href="https://xmasillion.com/" target="_blank" rel="noopener noreferrer" aria-label="Play on the official Xmasillion website (opens in a new tab)">
-          <img src="/assets/favicon-32.png" alt="" width="20" height="20"> Christmas trivia <strong>Play on Xmasillion.com ↗</strong>
-        </a>
+      <aside class="partner-banner game-updates" aria-label="Christmas game announcement" hidden>
+        <div class="updates-window"><div class="updates-track"><div class="updates-group">
+    <a href="https://xmasillion.com/" target="_blank" rel="noopener noreferrer">
+    <img src="/assets/favicon-32.png" alt="" width="20" height="20">Official site <strong>Xmasillion.com ↗</strong><span class="sr-only"> (opens in a new tab)</span>
+  </a>
+    <a href="https://xmasillion.com/" target="_blank" rel="noopener noreferrer">
+    <img src="/assets/favicon-32.png" alt="" width="20" height="20">Play Christmas Krillion on Xmasillion.com ↗<span class="sr-only"> (opens in a new tab)</span>
+  </a>
+  </div><div class="updates-group" aria-hidden="true">
+    <a href="https://xmasillion.com/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+    <img src="/assets/favicon-32.png" alt="" width="20" height="20">Official site <strong>Xmasillion.com ↗</strong><span class="sr-only"> (opens in a new tab)</span>
+  </a>
+    <a href="https://xmasillion.com/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+    <img src="/assets/favicon-32.png" alt="" width="20" height="20">Play Christmas Krillion on Xmasillion.com ↗<span class="sr-only"> (opens in a new tab)</span>
+  </a>
+  </div></div></div>
+        <button type="button" class="button plain icon-button" id="pause-updates" aria-label="Pause updates" title="Pause updates" aria-pressed="false">
+          <span data-pause><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></span><span data-resume hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z"/></svg></span>
+        </button>
       </aside>
+      <script type="module" src="/assets/game-updates.js"></script>
       <div class="game-strip">
         <span class="label" id="route-status">0 of 10 stops</span>
         <div id="stop-dots" aria-hidden="true"></div>
@@ -87,5 +103,5 @@
       </div>
     </article></div>
   </section></div>
-  <script type="module" src="/play/assets/app.js?v=round-feedback-2"></script>
+  <script type="module" src="/play/assets/app.js?v=partner-ready-3"></script>
 </body></html>

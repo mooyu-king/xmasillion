@@ -337,12 +337,17 @@
   box-shadow: none;
 }
 .play-partner .game-window { grid-template-rows: auto auto minmax(0, 1fr); }
-.partner-banner {
+.play-partner .partner-banner {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
   background: #8e233b;
   border-bottom: 1px solid #ffcd79;
   color: #fff7e6;
 }
-.partner-banner a {
+.partner-banner .updates-window { container-type: inline-size; }
+.partner-banner .updates-group { min-width: 100cqw; justify-content: space-around; }
+.partner-banner .updates-group a {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -356,6 +361,17 @@
 .partner-banner a:focus-visible { outline: 2px solid #fff7e6; outline-offset: -3px; }
 .partner-banner a:hover strong { text-decoration: underline; }
 .partner-banner img { flex: none; }
+.partner-banner .icon-button { color: inherit; background: #581728; }
+.partner-banner .icon-button svg { width: 18px; height: 18px; }
+.play-partner .partner-banner .updates-track { animation: game-updates-loop 100s linear infinite !important; }
+.play-partner .partner-banner[data-paused] .updates-track,
+.play-partner .partner-banner .updates-window:has(:focus-visible) .updates-track { animation-play-state: paused !important; }
+@media (max-height: 205px) {
+  .play-partner .boarding-card #boarding-rules { display: none; }
+  .play-partner .boarding-card .button { min-height: 44px; flex-direction: row; }
+  .play-partner .boarding-card h2 { margin-bottom: 6px; }
+  .play-partner .boarding-card .boarding-settings { inset: -5px 4px auto auto; }
+}
 @media (max-height: 270px) {
   .play-partner .game-strip { min-height: 25px; padding-block: 2px; }
   .play-partner .play-stage-content { padding: 4px; }
