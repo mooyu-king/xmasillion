@@ -12,9 +12,9 @@ footer .rec-more :focus-visible{outline:2px solid currentColor;outline-offset:-2
 footer :is(.footer-grid,.footer-links,.footer-inner) :is(h2,.rec-more summary){box-sizing:border-box;min-height:44px;display:flex;align-items:center;margin:0;padding:0}
 footer :is(.footer-grid,.footer-links,.footer-inner) h2+ul{margin-top:0}
 @media(min-width:1000px){
-footer .footer-grid,footer .footer-inner{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:18px;align-items:start}
-footer .footer-main .footer-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-footer .footer-main{grid-template-columns:minmax(164px,1fr) minmax(0,4fr)}
+footer .footer-grid,footer .footer-inner{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:18px;align-items:start}
+footer .footer-main .footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+footer .footer-main{grid-template-columns:minmax(164px,1fr) minmax(0,3fr)}
 footer .footer-inner .copyright{grid-column:1/-1}
 }
 @media(max-width:999px){
