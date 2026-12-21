@@ -1,4 +1,4 @@
-import { DAILY_SETS, LEGACY_QUESTIONS, POINTS, QUESTIONS, VERSION_2_QUESTIONS } from "./questions.js";
+import { DATED_SETS, DAILY_SETS, LEGACY_QUESTIONS, POINTS, QUESTIONS, VERSION_2_QUESTIONS } from "./questions.js";
 import { bandName, isScoring, normalize, weightFor, WEIGHTS } from "./round-rules.js";
 
 export { normalize };
@@ -10,7 +10,7 @@ export const RULES_VERSION = 4;
 const DAY = 86_400_000;
 const FIRST_CYCLE_DAY = Date.UTC(2026, 11, 4) / DAY;
 const LEGACY_ROUNDS = 7;
-const byId = new Map([...LEGACY_QUESTIONS, ...QUESTIONS].map((question) => [question.id, question]));
+const byId = new Map([...LEGACY_QUESTIONS, ...QUESTIONS, ...Object.values(DATED_SETS).flatMap(Object.values)].map((question) => [question.id, question]));
 
 export function dateKey(now = Date.now()) {
   return new Date(now).toISOString().slice(0, 10);
@@ -27,7 +27,8 @@ export function dailyQuestions(day, version = RULES_VERSION) {
   if (!Number.isFinite(date) || dateKey(date) !== day) return [];
   const utcDay = date / DAY;
   if (version === 3 || version === RULES_VERSION) {
-    return DAILY_SETS[cycleIndex(utcDay - FIRST_CYCLE_DAY, DAILY_SETS.length)].slice();
+    return DAILY_SETS[cycleIndex(utcDay - FIRST_CYCLE_DAY, DAILY_SETS.length)].map((q, i) =>
+      version === RULES_VERSION ? DATED_SETS[day]?.[i] ?? q : q);
   }
   if (version !== 1 && version !== 2) return [];
   const bank = version === 1 ? LEGACY_QUESTIONS : VERSION_2_QUESTIONS;
