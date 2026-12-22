@@ -99,3 +99,20 @@ body:has(.arc-full){overflow:hidden}
 @media(max-height:480px){.arc-player:is(.arc-full,:fullscreen) .arc-tools{padding-block:2px}}
 
 #arc-install{width:min(410px,90%);max-height:85dvh;padding:24px;background:var(--apanel);color:var(--aink);border:1px solid var(--aline);border-radius:18px;position:fixed;inset:0;margin:auto}#arc-install p{line-height:1.6;margin:14px 0}#arc-install button{padding:8px 18px;min-height:44px;cursor:pointer}#arc-install::backdrop{background:#060818ad}
+
+.arc-news,.updates[aria-label="Game updates"],.game-updates.shell{background:linear-gradient(110deg,#891838,#a51a32 60%,#04513f)!important;color:#fff!important}
+.arc-news a,.game-updates.shell .updates-group a,.updates .updates-group a{color:white!important;font-weight:750}
+.arc-news>b{padding:6px 9px;background:#ffe478;color:#311225;border-radius:9px;animation:holiday-lift 2.2s ease-in-out infinite}
+.arc-news .arc-track{animation:arc-loop 100s linear infinite}
+.arc-news .arc-group a:first-child,.updates-group a[href="/siege-krillion/"] b{display:inline-flex;align-items:center}
+.updates-group a[href="/siege-krillion/"] b{background:#ffe478;color:#311225;font:800 12px/1 system-ui;padding:6px 8px;margin-right:6px;border-radius:8px;animation:holiday-lift 2.2s ease-in-out infinite}
+.game-updates.shell #pause-updates{color:white;background:#164d40}
+@media(prefers-reduced-motion:reduce){.updates-group a[href="/siege-krillion/"] b{animation:none}.arc-news .arc-track{animation:none}.arc-news>div{overflow-x:auto}}
+@media(max-width:700px),(max-height:480px){.arc-page .arc-window.arc-running{aspect-ratio:auto;height:75dvh}}
+.arc-news.arc-pause .arc-track,.arc-news .arc-track:focus-within{animation-play-state:paused!important}
+@keyframes holiday-lift{0%,15%,100%{transform:translateY(0)}7%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.arc-news>b{animation:none}}
+.arc-page .arc-window.arc-running{aspect-ratio:16/9;height:auto}
+.arc-player.arc-full .arc-window.arc-running,.arc-player:fullscreen .arc-window.arc-running{aspect-ratio:auto}
+.arc-header details nav,.arc-extra nav{max-height:60svh;overflow:auto}
+.arc-cards>div>a{min-width:0}.arc-cards a img{aspect-ratio:16/9;object-fit:cover}
