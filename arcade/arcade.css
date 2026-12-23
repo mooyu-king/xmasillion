@@ -116,3 +116,26 @@ body:has(.arc-full){overflow:hidden}
 .arc-player.arc-full .arc-window.arc-running,.arc-player:fullscreen .arc-window.arc-running{aspect-ratio:auto}
 .arc-header details nav,.arc-extra nav{max-height:60svh;overflow:auto}
 .arc-cards>div>a{min-width:0}.arc-cards a img{aspect-ratio:16/9;object-fit:cover}
+
+.arc-music .arc-lead{max-width:960px;margin:auto;padding:10px 0}
+.arc-music .arc-lead h1{margin:4px 0}
+.arc-music .arc-lead p{margin:0}
+.arc-music .arc-lead nav{display:flex;flex-wrap:wrap;gap:0 16px}
+.arc-music .arc-lead nav a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--aac);font-weight:700}
+.arc-music #arc-open{top:76%}
+.arc-music .arc-drill{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.arc-music .arc-drill>:not([data-answer]){grid-column:1/-1}
+.arc-music .arc-drill button{margin:0}
+.arc-music .arc-tools button{min-width:144px}
+.arc-music .arc-copy p{max-width:76ch}
+@media(max-width:540px){
+ .arc-music .arc-drill{grid-template-columns:1fr}
+ .arc-music .arc-tools button{min-width:0;flex:1;padding:6px 3px}
+ .arc-music .arc-page h2{font-size:24px}
+}
+@media(max-height:450px) and (orientation:landscape){
+ .arc-music .arc-lead{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:0}
+ .arc-music .arc-lead h1{font-size:24px}
+ .arc-music .arc-lead small,.arc-music .arc-lead p{display:none}
+ .arc-music .arc-player:not(:fullscreen):not(.arc-full){max-width:clamp(360px,90dvh,640px)}
+}
