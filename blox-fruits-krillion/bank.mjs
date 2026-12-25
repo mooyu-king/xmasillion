@@ -127,16 +127,111 @@ export function match(q,raw){
  return q.good.find(i=>words[i].keys.includes(t))??-1
 }
 export const utc=()=>new Date().toISOString().slice(0,10)
-export function deck(day,mode){
+const editions=[
+ {
+  "lane": 3,
+  "pic": "sword",
+  "good": [
+   61,
+   62,
+   63
+  ],
+  "title": [
+   "Which sword here has no Katana in its English name?",
+   "¿Qué espada de aquí no lleva Katana en su nombre inglés?",
+   "Qual espada aqui não tem Katana no nome inglês?",
+   "下列哪把剑的英文名不含 Katana？",
+   "Quelle épée ici ne contient pas Katana dans son nom anglais ?",
+   "Pedang mana di sini yang nama Inggrisnya tidak memuat Katana?"
+  ],
+  "id": 28,
+  "choices": [
+   60,
+   67,
+   62,
+   56,
+   68,
+   63,
+   59,
+   61
+  ],
+  "date": "2026-12-26"
+ },
+ {
+  "lane": 0,
+  "pic": "sun",
+  "good": [
+   0,
+   2,
+   1
+  ],
+  "title": [
+   "Which fruit grants fire, light or ice powers?",
+   "¿Qué fruta otorga fuego, luz o hielo?",
+   "Qual fruta concede fogo, luz ou gelo?",
+   "哪种果实能赋予火、光或冰的能力？",
+   "Quel fruit donne le feu, la lumière ou la glace ?",
+   "Buah mana memberi kekuatan api, cahaya, atau es?"
+  ],
+  "id": 29,
+  "choices": [
+   15,
+   20,
+   0,
+   2,
+   10,
+   1,
+   3,
+   9
+  ],
+  "date": "2026-12-26"
+ },
+ {
+  "lane": 2,
+  "pic": "crown",
+  "good": [
+   40,
+   45,
+   41
+  ],
+  "title": [
+   "Pick the boss at Jungle, Magma Village or Pirate Village.",
+   "Elige al jefe de la Jungla, la Aldea Magma o la Aldea Pirata.",
+   "Indique o chefe da Selva, Vila Magma ou Vila Pirata.",
+   "说出丛林、岩浆村或海贼村的一位首领。",
+   "Cite le boss de la jungle, du village du magma ou du village pirate.",
+   "Sebutkan bos Jungle, Magma Village, atau Pirate Village."
+  ],
+  "id": 30,
+  "choices": [
+   41,
+   45,
+   40,
+   51,
+   55,
+   43,
+   53,
+   47
+  ],
+  "date": "2026-12-26"
+ }
+]
+bank.push(...editions)
+export function deck(day,mode,now=Date.now()){
+ const cutoff=new Date(now).toISOString().slice(0,10)
  // Advance each chart once per UTC day. Weekly topic order changes.
  const n=Math.floor(Date.parse(day)/86400000)
- if(mode!=='daily')return Array.from({length:7},(_,i)=>4*i+Math.floor(Math.random()*4))
+ if(mode!=='daily')return Array.from({length:7},(_,lane)=>{
+   const options=[0,1,2,3].map(i=>4*lane+i).concat(editions.filter(q=>q.date<cutoff&&q.lane===lane).map(q=>q.id))
+   return options[Math.floor(Math.random()*options.length)]
+ })
  // Four days form a cycle. Every illustration appears once per cycle.
  const ids=Array.from({length:7},(_,i)=>{
   const offset=Math.floor(n/4)*[3,5,7,11,13,17,19][i]
   const turn=(n%4)*(i%2?3:1)
   return 4*i+(turn+i+Math.floor(offset/(i+2)))%4
  })
- return ids.slice(n%7).concat(ids.slice(0,n%7))
+ const fixes=day==='2026-12-26'?{"2":16,"3":21}:{}
+ return ids.slice(n%7).concat(ids.slice(0,n%7)).map((id,i)=>editions.find(q=>q.date===day&&q.lane===Math.floor(id/4))?.id??fixes[i]??id)
 }
 export const detect=tags=>tags.map(t=>languages.indexOf(t.toLowerCase().split('-')[0])).find(n=>n>=0)??0

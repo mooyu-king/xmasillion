@@ -28,7 +28,7 @@ export function dailyQuestions(day, version = RULES_VERSION) {
   const utcDay = date / DAY;
   if (version === 3 || version === RULES_VERSION) {
     return DAILY_SETS[cycleIndex(utcDay - FIRST_CYCLE_DAY, DAILY_SETS.length)].map((q, i) =>
-      version === RULES_VERSION ? DATED_SETS[day]?.[i] ?? q : q);
+      version === RULES_VERSION ? DATED_SETS[day]?.[i] ?? (day === "2026-12-26" ? byId.get({"1":282,"2":285,"4":289,"5":295,"6":296,"8":297,"9":304}[i]) : null) ?? q : q);
   }
   if (version !== 1 && version !== 2) return [];
   const bank = version === 1 ? LEGACY_QUESTIONS : VERSION_2_QUESTIONS;
@@ -42,8 +42,14 @@ function cycleIndex(day, length) {
 
 const tokenPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-export function practiceQuestions(random = Math.random, length = ROUNDS) {
-  const pool = [...QUESTIONS];
+// The last local Christmas day ends at noon UTC on the following date (UTC-12).
+export function practiceBank(now = Date.now()) {
+  return QUESTIONS.concat(Object.entries(DATED_SETS)
+    .filter(([day]) => Date.parse(day) + DAY * 1.5 <= now)
+    .flatMap(([, questions]) => Object.values(questions)));
+}
+export function practiceQuestions(random = Math.random, length = ROUNDS, now = Date.now()) {
+  const pool = practiceBank(now);
   return Array.from({ length }, () => {
     const index = Math.floor(random() * pool.length);
     return pool.splice(index, 1)[0];
@@ -107,7 +113,7 @@ export function judge(question, value) {
 export function startRun(mode, now = Date.now(), { scoring = "crowd", length = ROUNDS, revision = 0, id } = {}) {
   const day = localDateKey(now);
   const endless = mode === "practice" && length === "endless";
-  const questions = mode === "daily" ? dailyQuestions(day) : practiceQuestions(Math.random, endless ? QUESTIONS.length : length);
+  const questions = mode === "daily" ? dailyQuestions(day) : practiceQuestions(Math.random, endless ? practiceBank(now).length : length, now);
   return { version: RULES_VERSION, mode, scoring, revision, id, day, endless,
     ids: questions.map(({ id: questionId }) => questionId), rounds: [], deadline: now + SECONDS * 1000 };
 }
@@ -116,9 +122,9 @@ export function roundSeconds(run) {
   return run.version === RULES_VERSION ? SECONDS : 25;
 }
 
-export function extendEndless(run) {
+export function extendEndless(run, now = Date.now()) {
   if (run.endless && run.rounds.length === run.ids.length) {
-    const next = practiceQuestions(Math.random, QUESTIONS.length).map(({ id }) => id);
+    const next = practiceQuestions(Math.random, practiceBank(now).length, now).map(({ id }) => id);
     if (next[0] === run.ids.at(-1)) [next[0], next[1]] = [next[1], next[0]];
     run.ids.push(...next);
   }
