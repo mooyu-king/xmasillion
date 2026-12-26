@@ -214,7 +214,96 @@ const editions=[
    47
   ],
   "date": "2026-12-26"
+ },
+
+ {
+  "lane": 1,
+  "pic": "palm",
+  "good": [
+   24,
+   25,
+   28
+  ],
+  "title": [
+   "Which First Sea stop is named for a jungle, a desert or a jail?",
+   "¿Qué parada del Primer Mar lleva el nombre de selva, desierto o prisión?",
+   "Qual lugar do Primeiro Mar tem nome de selva, deserto ou prisão?",
+   "第一海中哪个地点以丛林、沙漠或监狱命名？",
+   "Quel lieu de la Première Mer porte le nom de jungle, désert ou prison ?",
+   "Lokasi First Sea mana yang bernama hutan, gurun, atau penjara?"
+  ],
+  "id": 31,
+  "choices": [
+   38,
+   31,
+   24,
+   33,
+   25,
+   35,
+   28,
+   32
+  ],
+  "date": "2026-12-27"
+ },
+ {
+  "lane": 3,
+  "pic": "target",
+  "good": [
+   64,
+   65,
+   66
+  ],
+  "title": [
+   "Which First Sea ranged weapon is a sling, a long gun or a piece of artillery?",
+   "¿Qué arma a distancia del Primer Mar es una honda, un arma larga o una pieza de artillería?",
+   "Qual arma à distância do Primeiro Mar é um estilingue, uma arma longa ou uma peça de artilharia?",
+   "第一海的哪种远程武器是弹弓、长枪或火炮？",
+   "Quelle arme à distance de la Première Mer est un lance-pierre, un fusil ou une pièce d’artillerie ?",
+   "Senjata jarak jauh First Sea mana yang berupa ketapel, senapan, atau meriam?"
+  ],
+  "id": 32,
+  "choices": [
+   64,
+   66,
+   68,
+   61,
+   56,
+   67,
+   65,
+   57
+  ],
+  "date": "2026-12-27"
+ },
+ {
+  "lane": 5,
+  "pic": "snake",
+  "good": [
+   3,
+   6,
+   17
+  ],
+  "title": [
+   "Which fruit starts with S and means sand, smoke or a spinning motion?",
+   "¿Qué fruta empieza con S en inglés y significa arena, humo o giro?",
+   "Qual fruta começa com S em inglês e significa areia, fumaça ou giro?",
+   "哪种果实英文名以 S 开头，意为沙、烟或旋转？",
+   "Quel fruit commence par S en anglais et signifie sable, fumée ou rotation ?",
+   "Buah apa yang berawalan S dalam bahasa Inggris dan berarti pasir, asap, atau putaran?"
+  ],
+  "id": 33,
+  "choices": [
+   6,
+   10,
+   15,
+   19,
+   17,
+   3,
+   9,
+   5
+  ],
+  "date": "2026-12-27"
  }
+
 ]
 bank.push(...editions)
 export function deck(day,mode,now=Date.now()){
@@ -231,7 +320,7 @@ export function deck(day,mode,now=Date.now()){
   const turn=(n%4)*(i%2?3:1)
   return 4*i+(turn+i+Math.floor(offset/(i+2)))%4
  })
- const fixes=day==='2026-12-26'?{"2":16,"3":21}:{}
+ const fixes=day==='2026-12-27'?{"4":1}:day==='2026-12-26'?{"2":16,"3":21}:{}
  return ids.slice(n%7).concat(ids.slice(0,n%7)).map((id,i)=>editions.find(q=>q.date===day&&q.lane===Math.floor(id/4))?.id??fixes[i]??id)
 }
 export const detect=tags=>tags.map(t=>languages.indexOf(t.toLowerCase().split('-')[0])).find(n=>n>=0)??0

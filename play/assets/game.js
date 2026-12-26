@@ -28,7 +28,7 @@ export function dailyQuestions(day, version = RULES_VERSION) {
   const utcDay = date / DAY;
   if (version === 3 || version === RULES_VERSION) {
     return DAILY_SETS[cycleIndex(utcDay - FIRST_CYCLE_DAY, DAILY_SETS.length)].map((q, i) =>
-      version === RULES_VERSION ? DATED_SETS[day]?.[i] ?? (day === "2026-12-26" ? byId.get({"1":282,"2":285,"4":289,"5":295,"6":296,"8":297,"9":304}[i]) : null) ?? q : q);
+      version === RULES_VERSION ? DATED_SETS[day]?.[i] ?? (day === "2026-12-27" ? byId.get({"0":305,"1":306,"2":313,"4":316,"5":317,"7":321,"8":322}[i]) : null) ?? (day === "2026-12-26" ? byId.get({"1":282,"2":285,"4":289,"5":295,"6":296,"8":297,"9":304}[i]) : null) ?? q : q);
   }
   if (version !== 1 && version !== 2) return [];
   const bank = version === 1 ? LEGACY_QUESTIONS : VERSION_2_QUESTIONS;
