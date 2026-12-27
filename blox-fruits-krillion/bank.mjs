@@ -303,6 +303,95 @@ const editions=[
   ],
   "date": "2026-12-27"
  }
+,
+
+ {
+  "lane": 1,
+  "pic": "rose",
+  "good": [
+   31,
+   33,
+   34
+  ],
+  "title": [
+   "Where in the Second Sea can you train among green plants, in an icy castle or on a forgotten island?",
+   "¿Dónde puedes entrenar en el Segundo Mar entre plantas verdes, en un castillo helado o en una isla olvidada?",
+   "Onde treinar no Segundo Mar entre plantas verdes, num castelo de gelo ou numa ilha esquecida?",
+   "第二海中，哪处练级点的名字里有绿色、冰堡或遗忘之岛？",
+   "Où s’entraîner dans la deuxième mer parmi la verdure, dans un château de glace ou sur une île oubliée ?",
+   "Di Laut Kedua, di mana kamu berlatih di area hijau, kastel es, atau pulau terlupakan?"
+  ],
+  "id": 34,
+  "choices": [
+   35,
+   33,
+   38,
+   25,
+   39,
+   31,
+   34,
+   27
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "lane": 3,
+  "pic": "sword",
+  "good": [
+   62,
+   60,
+   68
+  ],
+  "title": [
+   "Which weapon name contains Dark, Cursed or Skull in English?",
+   "¿Qué arma lleva Dark, Cursed o Skull en su nombre inglés?",
+   "Qual arma tem Dark, Cursed ou Skull no nome em inglês?",
+   "哪把武器的英文名里有 Dark、Cursed 或 Skull？",
+   "Quelle arme porte Dark, Cursed ou Skull dans son nom anglais ?",
+   "Senjata mana yang nama Inggrisnya memuat Dark, Cursed, atau Skull?"
+  ],
+  "id": 35,
+  "choices": [
+   60,
+   58,
+   68,
+   65,
+   56,
+   66,
+   61,
+   62
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "lane": 0,
+  "pic": "gem",
+  "good": [
+   18,
+   17,
+   16
+  ],
+  "title": [
+   "Which starter fruit suggests a launch, a spin or an explosion?",
+   "¿Qué fruta inicial sugiere un lanzamiento, un giro o una explosión?",
+   "Qual fruta inicial lembra lançamento, giro ou explosão?",
+   "哪种入门果实让你想到发射、旋转或爆炸？",
+   "Quel fruit de départ évoque un lancement, une rotation ou une explosion ?",
+   "Buah pemula apa yang mengingatkanmu pada peluncuran, putaran, atau ledakan?"
+  ],
+  "id": 36,
+  "choices": [
+   17,
+   7,
+   12,
+   13,
+   8,
+   16,
+   18,
+   10
+  ],
+  "date": "2026-12-28"
+ }
 
 ]
 bank.push(...editions)
@@ -320,7 +409,7 @@ export function deck(day,mode,now=Date.now()){
   const turn=(n%4)*(i%2?3:1)
   return 4*i+(turn+i+Math.floor(offset/(i+2)))%4
  })
- const fixes=day==='2026-12-27'?{"4":1}:day==='2026-12-26'?{"2":16,"3":21}:{}
+ const fixes=day==='2026-12-28'?{"0":18,"1":22}:day==='2026-12-27'?{"4":1}:day==='2026-12-26'?{"2":16,"3":21}:{}
  return ids.slice(n%7).concat(ids.slice(0,n%7)).map((id,i)=>editions.find(q=>q.date===day&&q.lane===Math.floor(id/4))?.id??fixes[i]??id)
 }
 export const detect=tags=>tags.map(t=>languages.indexOf(t.toLowerCase().split('-')[0])).find(n=>n>=0)??0
