@@ -240,10 +240,99 @@ const editions=[
    7
   ],
   "date": "2026-12-28"
+ },
+
+ {
+  "lane": 4,
+  "pic": "globe",
+  "good": [
+   61,
+   64,
+   69
+  ],
+  "title": [
+   "Which state hosted WrestleMania XX, 21 or 23?",
+   "¿Qué estado recibió WrestleMania XX, 21 o 23?",
+   "Qual estado sediou a WrestleMania XX, 21 ou 23?",
+   "哪个州举办过第 20、21 或 23 届摔角狂热大赛？",
+   "Quel État a accueilli WrestleMania XX, 21 ou 23 ?",
+   "Negara bagian mana yang menggelar WrestleMania XX, 21 atau 23?"
+  ],
+  "id": 31,
+  "choices": [
+   61,
+   64,
+   68,
+   62,
+   69,
+   65,
+   63,
+   60
+  ],
+  "date": "2026-12-29"
+ },
+ {
+  "lane": 3,
+  "pic": "case",
+  "good": [
+   10,
+   51,
+   9
+  ],
+  "title": [
+   "Who grabbed a Money in the Bank briefcase in 2008, 2014 or 2016?",
+   "¿Quién ganó el maletín de Money in the Bank en 2008, 2014 o 2016?",
+   "Quem ganhou a maleta do Money in the Bank em 2008, 2014 ou 2016?",
+   "谁在 2008、2014 或 2016 年赢得了合约公文包？",
+   "Qui a remporté la mallette Money in the Bank en 2008, 2014 ou 2016 ?",
+   "Siapa pemenang koper Money in the Bank pada 2008, 2014 atau 2016?"
+  ],
+  "id": 32,
+  "choices": [
+   12,
+   57,
+   9,
+   7,
+   51,
+   0,
+   14,
+   10
+  ],
+  "date": "2026-12-29"
+ },
+ {
+  "lane": 5,
+  "pic": "throne",
+  "good": [
+   33,
+   35,
+   16
+  ],
+  "title": [
+   "Who took the King of the Ring crown in 1998, 2000 or 2002?",
+   "¿Quién ganó King of the Ring en 1998, 2000 o 2002?",
+   "Quem venceu o King of the Ring em 1998, 2000 ou 2002?",
+   "谁在 1998、2000 或 2002 年赢得擂台之王？",
+   "Qui a remporté le King of the Ring en 1998, 2000 ou 2002 ?",
+   "Siapa juara King of the Ring pada 1998, 2000 atau 2002?"
+  ],
+  "id": 33,
+  "choices": [
+   16,
+   33,
+   34,
+   7,
+   35,
+   2,
+   30,
+   29
+  ],
+  "date": "2026-12-29"
  }
+
 ]
 bank.push(...editions)
-const replacements={'2026-12-28':{}}
+const replacements={'2026-12-29':{"2":3,"3":7},'2026-12-28':{}}
 export function deck(day,mode,now=Date.now()){
  const cutoff=new Date(now).toISOString().slice(0,10)
  const n=Math.floor(Date.parse(day)/86400000)

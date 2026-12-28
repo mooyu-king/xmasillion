@@ -392,6 +392,95 @@ const editions=[
   ],
   "date": "2026-12-28"
  }
+,
+
+ {
+  "lane": 4,
+  "pic": "fist",
+  "good": [
+   75,
+   76,
+   77
+  ],
+  "title": [
+   "Which style has Claw, Talon or Sharkman in its English name?",
+   "¿Qué estilo incluye Claw, Talon o Sharkman en inglés?",
+   "Qual estilo inclui Claw, Talon ou Sharkman em inglês?",
+   "哪种格斗术的英文名中带有 Claw、Talon 或 Sharkman？",
+   "Quel style contient Claw, Talon ou Sharkman en anglais ?",
+   "Nama Inggris gaya apa yang memuat Claw, Talon atau Sharkman?"
+  ],
+  "id": 37,
+  "choices": [
+   70,
+   74,
+   76,
+   69,
+   77,
+   75,
+   72,
+   71
+  ],
+  "date": "2026-12-29"
+ },
+ {
+  "lane": 2,
+  "pic": "tide",
+  "good": [
+   46,
+   47,
+   48
+  ],
+  "title": [
+   "Which Second Sea boss has an English name starting with D, J or F?",
+   "¿Qué jefe del Segundo Mar empieza por D, J o F en inglés?",
+   "Qual chefe do Segundo Mar começa com D, J ou F em inglês?",
+   "第二海中哪位首领的英文名以 D、J 或 F 开头？",
+   "Quel boss de la deuxième mer commence par D, J ou F en anglais ?",
+   "Nama Inggris bos Laut Kedua mana yang diawali D, J atau F?"
+  ],
+  "id": 38,
+  "choices": [
+   52,
+   41,
+   48,
+   46,
+   47,
+   42,
+   40,
+   53
+  ],
+  "date": "2026-12-29"
+ },
+ {
+  "lane": 5,
+  "pic": "letter",
+  "good": [
+   5,
+   14,
+   65
+  ],
+  "title": [
+   "Which fruit or gun starts with M in English?",
+   "¿Qué fruta o arma de fuego empieza por M en inglés?",
+   "Qual fruta ou arma de fogo começa com M em inglês?",
+   "哪种果实或枪械的英文名以 M 开头？",
+   "Quel fruit ou fusil commence par M en anglais ?",
+   "Buah atau senjata api mana yang berawalan M dalam bahasa Inggris?"
+  ],
+  "id": 39,
+  "choices": [
+   5,
+   46,
+   61,
+   14,
+   65,
+   24,
+   6,
+   9
+  ],
+  "date": "2026-12-29"
+ }
 
 ]
 bank.push(...editions)
@@ -409,7 +498,7 @@ export function deck(day,mode,now=Date.now()){
   const turn=(n%4)*(i%2?3:1)
   return 4*i+(turn+i+Math.floor(offset/(i+2)))%4
  })
- const fixes=day==='2026-12-28'?{"0":18,"1":22}:day==='2026-12-27'?{"4":1}:day==='2026-12-26'?{"2":16,"3":21}:{}
+ const fixes=day==='2026-12-29'?{"1":27}:day==='2026-12-28'?{"0":18,"1":22}:day==='2026-12-27'?{"4":1}:day==='2026-12-26'?{"2":16,"3":21}:{}
  return ids.slice(n%7).concat(ids.slice(0,n%7)).map((id,i)=>editions.find(q=>q.date===day&&q.lane===Math.floor(id/4))?.id??fixes[i]??id)
 }
 export const detect=tags=>tags.map(t=>languages.indexOf(t.toLowerCase().split('-')[0])).find(n=>n>=0)??0
