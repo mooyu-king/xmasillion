@@ -481,6 +481,95 @@ const editions=[
   ],
   "date": "2026-12-29"
  }
+,
+
+ {
+  "lane": 1,
+  "pic": "tree",
+  "good": [
+   35,
+   36,
+   37
+  ],
+  "title": [
+   "Which Third Sea stop is named for a hydra, a tree or a turtle?",
+   "¿Qué lugar del Tercer Mar lleva el nombre de una hidra, un árbol o una tortuga?",
+   "Qual lugar do Terceiro Mar tem nome de hidra, árvore ou tartaruga?",
+   "第三海哪个地点以九头蛇、大树或海龟命名？",
+   "Quel lieu de la troisième mer porte le nom d’une hydre, d’un arbre ou d’une tortue ?",
+   "Tempat Laut Ketiga mana yang dinamai menurut hidra, pohon atau kura-kura?"
+  ],
+  "id": 40,
+  "choices": [
+   37,
+   27,
+   24,
+   28,
+   35,
+   25,
+   36,
+   31
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "lane": 0,
+  "pic": "paw",
+  "good": [
+   10,
+   13,
+   14
+  ],
+  "title": [
+   "Which Beast fruit evokes a fire-breathing reptile, a reborn bird or a woolly giant?",
+   "¿Qué fruta Bestia recuerda a un reptil de fuego, un ave que renace o un gigante lanudo?",
+   "Qual fruta Fera lembra um réptil de fogo, uma ave que renasce ou um gigante lanoso?",
+   "哪种野兽果实让你想到喷火爬行动物、浴火重生的鸟或长毛巨兽？",
+   "Quel fruit de type Bête évoque un reptile de feu, un oiseau qui renaît ou un géant laineux ?",
+   "Buah Beast apa yang menyerupai reptil penyembur api, burung yang lahir kembali atau raksasa berbulu?"
+  ],
+  "id": 41,
+  "choices": [
+   13,
+   0,
+   1,
+   17,
+   14,
+   10,
+   19,
+   7
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "lane": 6,
+  "pic": "fort",
+  "good": [
+   27,
+   30,
+   39
+  ],
+  "title": [
+   "Which location starts with Marine, Kingdom or Sea in English?",
+   "¿Qué lugar empieza por Marine, Kingdom o Sea en inglés?",
+   "Qual local começa com Marine, Kingdom ou Sea em inglês?",
+   "哪个地点的英文名以 Marine、Kingdom 或 Sea 开头？",
+   "Quel lieu commence par Marine, Kingdom ou Sea en anglais ?",
+   "Nama lokasi mana yang diawali Marine, Kingdom atau Sea dalam bahasa Inggris?"
+  ],
+  "id": 42,
+  "choices": [
+   39,
+   37,
+   25,
+   27,
+   26,
+   34,
+   30,
+   32
+  ],
+  "date": "2026-12-30"
+ }
 
 ]
 bank.push(...editions)
@@ -498,7 +587,7 @@ export function deck(day,mode,now=Date.now()){
   const turn=(n%4)*(i%2?3:1)
   return 4*i+(turn+i+Math.floor(offset/(i+2)))%4
  })
- const fixes=day==='2026-12-29'?{"1":27}:day==='2026-12-28'?{"0":18,"1":22}:day==='2026-12-27'?{"4":1}:day==='2026-12-26'?{"2":16,"3":21}:{}
+ const fixes=day==='2026-12-30'?{"3":8,"6":23}:day==='2026-12-29'?{"1":27}:day==='2026-12-28'?{"0":18,"1":22}:day==='2026-12-27'?{"4":1}:day==='2026-12-26'?{"2":16,"3":21}:{}
  return ids.slice(n%7).concat(ids.slice(0,n%7)).map((id,i)=>editions.find(q=>q.date===day&&q.lane===Math.floor(id/4))?.id??fixes[i]??id)
 }
 export const detect=tags=>tags.map(t=>languages.indexOf(t.toLowerCase().split('-')[0])).find(n=>n>=0)??0

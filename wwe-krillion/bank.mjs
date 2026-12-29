@@ -329,10 +329,99 @@ const editions=[
   ],
   "date": "2026-12-29"
  }
+,
+
+ {
+  "lane": 1,
+  "pic": "shield",
+  "good": [
+   15,
+   48,
+   6
+  ],
+  "title": [
+   "Which man represented The Shield, The New Day or Evolution: the Big Dog, the Ghanaian-born champion or the Viper?",
+   "¿Quién representó a The Shield, The New Day o Evolution como Big Dog, campeón nacido en Ghana o Víbora?",
+   "Quem representou The Shield, The New Day ou Evolution como Big Dog, campeão nascido em Gana ou Víbora?",
+   "谁是圣盾的“大狗”、新一天的加纳出生冠军或进化军团的“毒蛇”？",
+   "Qui était le Big Dog du Shield, le champion né au Ghana du New Day ou la Vipère d’Evolution ?",
+   "Siapa Big Dog dari The Shield, juara kelahiran Ghana dari The New Day atau Viper dari Evolution?"
+  ],
+  "id": 34,
+  "choices": [
+   48,
+   14,
+   7,
+   16,
+   13,
+   15,
+   12,
+   6
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "lane": 6,
+  "pic": "duo",
+  "good": [
+   0,
+   1,
+   5
+  ],
+  "title": [
+   "Which WWE star played Peacemaker, Luke Hobbs or Drax on screen?",
+   "¿Qué estrella de WWE interpretó a Peacemaker, Luke Hobbs o Drax?",
+   "Qual estrela da WWE interpretou Peacemaker, Luke Hobbs ou Drax?",
+   "哪位 WWE 明星演过和平使者、卢克·霍布斯或德拉克斯？",
+   "Quelle star de la WWE a incarné Peacemaker, Luke Hobbs ou Drax ?",
+   "Bintang WWE mana yang memerankan Peacemaker, Luke Hobbs atau Drax?"
+  ],
+  "id": 35,
+  "choices": [
+   4,
+   8,
+   5,
+   16,
+   3,
+   0,
+   6,
+   1
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "lane": 0,
+  "pic": "ramp",
+  "good": [
+   0,
+   6,
+   7
+  ],
+  "title": [
+   "Who won the Royal Rumble match in 2008, 2009 or 2010?",
+   "¿Quién ganó el Royal Rumble en 2008, 2009 o 2010?",
+   "Quem venceu o Royal Rumble em 2008, 2009 ou 2010?",
+   "谁在 2008、2009 或 2010 年赢得皇家大战？",
+   "Qui a remporté le Royal Rumble en 2008, 2009 ou 2010 ?",
+   "Siapa juara Royal Rumble tahun 2008, 2009 atau 2010?"
+  ],
+  "id": 36,
+  "choices": [
+   1,
+   8,
+   4,
+   7,
+   0,
+   6,
+   3,
+   5
+  ],
+  "date": "2026-12-30"
+ }
 
 ]
 bank.push(...editions)
-const replacements={'2026-12-29':{"2":3,"3":7},'2026-12-28':{}}
+const replacements={'2026-12-30':{"4":15,"5":19,"6":22},'2026-12-29':{"2":3,"3":7},'2026-12-28':{}}
 export function deck(day,mode,now=Date.now()){
  const cutoff=new Date(now).toISOString().slice(0,10)
  const n=Math.floor(Date.parse(day)/86400000)

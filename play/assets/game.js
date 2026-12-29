@@ -28,7 +28,7 @@ export function dailyQuestions(day, version = RULES_VERSION) {
   const utcDay = date / DAY;
   if (version === 3 || version === RULES_VERSION) {
     return DAILY_SETS[cycleIndex(utcDay - FIRST_CYCLE_DAY, DAILY_SETS.length)].map((q, i) =>
-      version === RULES_VERSION ? DATED_SETS[day]?.[i] ?? (day === "2026-12-29" ? byId.get({"0":330,"1":331,"2":332,"4":333,"5":334,"6":335,"7":336}[i]) : null) ?? (day === "2026-12-28" ? byId.get({"0":323,"1":324,"3":325,"5":326,"6":327,"8":328,"9":329}[i]) : null) ?? (day === "2026-12-27" ? byId.get({"0":305,"1":306,"2":313,"4":316,"5":317,"7":321,"8":322}[i]) : null) ?? (day === "2026-12-26" ? byId.get({"1":282,"2":285,"4":289,"5":295,"6":296,"8":297,"9":304}[i]) : null) ?? q : q);
+      version === RULES_VERSION ? DATED_SETS[day]?.[i] ?? (day === "2026-12-30" ? byId.get({"0":337,"1":338,"2":339,"3":340,"4":341,"7":342,"9":343}[i]) : null) ?? (day === "2026-12-29" ? byId.get({"0":330,"1":331,"2":332,"4":333,"5":334,"6":335,"7":336}[i]) : null) ?? (day === "2026-12-28" ? byId.get({"0":323,"1":324,"3":325,"5":326,"6":327,"8":328,"9":329}[i]) : null) ?? (day === "2026-12-27" ? byId.get({"0":305,"1":306,"2":313,"4":316,"5":317,"7":321,"8":322}[i]) : null) ?? (day === "2026-12-26" ? byId.get({"1":282,"2":285,"4":289,"5":295,"6":296,"8":297,"9":304}[i]) : null) ?? q : q);
   }
   if (version !== 1 && version !== 2) return [];
   const bank = version === 1 ? LEGACY_QUESTIONS : VERSION_2_QUESTIONS;
